@@ -1,6 +1,22 @@
 {
  "links": [
-  {"id": "incredible-1", "name": "Incredible Connection", "url": "https://www.incredible.co.za/products/computers-printers-accessories/laptops", "enabled": true}
+  {
+   "id": "incredible-1",
+   "name": "Incredible Connection",
+   "url": "https://www.incredible.co.za/products/computers-printers-accessories/laptops",
+   "enabled": true
+  },
+  {
+   "id": "hifi-corp-1",
+   "name": "Hifi-Corp",
+   "url": "https://www.hificorp.co.za/catalogsearch/result/index/?operating_system=17100%2C20429%2C23409%2C23410&q=laptops",
+   "enabled": true
+  }
  ],
- "settings": {"max_pages": 40, "tabs": 3, "delay_seconds": 0.6, "respect_robots": true}
+ "settings": {
+  "max_pages": 40,
+  "tabs": 3,
+  "delay_seconds": 0.6,
+  "respect_robots": true
+ }
 }
