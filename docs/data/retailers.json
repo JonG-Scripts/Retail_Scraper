@@ -1,0 +1,6 @@
+{
+ "links": [
+  {"id": "incredible-1", "name": "Incredible Connection", "url": "https://www.incredible.co.za/products/computers-printers-accessories/laptops", "enabled": true}
+ ],
+ "settings": {"max_pages": 40, "tabs": 3, "delay_seconds": 0.6, "respect_robots": true}
+}

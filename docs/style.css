@@ -1,0 +1,44 @@
+:root{--bg:#eef2f3;--panel:#fff;--ink:#14262b;--soft:#566b71;--line:#d3dde0;--accent:#115e67;--on:#fff;--promo:#b92a18;--tint:#e0edee;--warn:#8a5a00;--warnbg:#fdf2d8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a1d;--panel:#172528;--ink:#e4edee;--soft:#9db1b5;--line:#2b3d41;--accent:#5cb8c1;--on:#0b1719;--promo:#ff8a77;--tint:#1f3438;--warn:#f0c363;--warnbg:#352b12;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;padding:12px 24px 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand strong{font-size:18px;letter-spacing:-.01em}.brand span{display:block;font-size:12px;color:var(--soft)}
+.brand{padding-bottom:10px}
+nav{display:flex;gap:4px;align-self:flex-end;overflow-x:auto}
+nav button{border:0;background:none;padding:10px 14px;border-radius:0;border-bottom:3px solid transparent;color:var(--soft);white-space:nowrap}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--accent);font-weight:600}
+main{padding:20px 24px 60px;max-width:1700px;margin:auto}
+h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}.soft{color:var(--soft)}.small{font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:7px 13px}
+button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+button.link{border:0;background:none;padding:4px 6px;color:var(--accent);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-width:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+label{display:block}label>span{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}.bar .push{margin-left:auto}
+.check{display:flex;gap:7px;align-items:center;padding:7px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px}
+#notice{padding:10px 24px;background:var(--tint);border-bottom:1px solid var(--line)}#notice.bad{background:var(--warnbg);color:var(--warn)}
+.scroll{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.results{max-height:calc(100vh - 235px);min-height:300px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.results td,.results th{white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);font-weight:600;z-index:1;box-shadow:0 1px 0 var(--line)}
+.results th{padding:0}.results th button{border:0;background:none;font-weight:600;padding:9px 11px;border-radius:0;width:100%;text-align:inherit}
+.results tbody tr:hover{background:var(--tint)}
+.num{text-align:right;font-variant-numeric:tabular-nums}.promo{color:var(--promo);font-weight:600}
+a{color:var(--accent)}.flag{color:var(--warn);background:var(--warnbg);border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px;cursor:help}
+.empty{padding:48px 20px;text-align:center}.empty p{margin:0 auto 14px}
+.state{font-size:13px}.state b{font-weight:600}.state.bad b{color:var(--warn)}
+td input:not([type=checkbox]){width:100%}.wide{min-width:320px}.mid{min-width:170px}
+pre{background:var(--bg);border-radius:6px;padding:12px;max-height:260px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap}
+textarea{width:100%;min-height:80px}details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:6px 0}
+ol{padding-left:22px;max-width:75ch}ol li{margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+@media(max-width:640px){header,main{padding-left:14px;padding-right:14px}.bar label{flex:1 1 100%}.bar .push{margin-left:0}}
