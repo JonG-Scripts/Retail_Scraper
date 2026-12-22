@@ -1,6 +1,27 @@
 {
- "updated": null,
- "status": {},
+ "updated": "2026-12-22T08:20:27Z",
+ "status": {
+  "hifi-corp-1": {
+   "at": "2026-12-22T08:20:24Z",
+   "state": "blocked",
+   "found": 0,
+   "expected": null,
+   "failed": 0,
+   "message": "The site refused the visit (code 403).",
+   "skipped": 0,
+   "rows": 0
+  },
+  "incredible-1": {
+   "at": "2026-12-22T08:20:24Z",
+   "state": "blocked",
+   "found": 0,
+   "expected": null,
+   "failed": 0,
+   "message": "The site refused the visit (code 403).",
+   "skipped": 0,
+   "rows": 0
+  }
+ },
  "rows": [],
  "review": []
 }
