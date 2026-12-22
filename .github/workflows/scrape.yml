@@ -1,0 +1,61 @@
+name: Scrape laptops
+on:
+  workflow_dispatch:
+    inputs:
+      links:
+        description: Link ids to scrape (leave empty for all that are switched on)
+        default: ""
+      mode:
+        description: full reads every product page, quick refreshes prices only
+        type: choice
+        options: [full, quick]
+        default: full
+  # Saving the retailer list or spec library on the website re-applies the names to the table.
+  push:
+    paths: [docs/data/library.json, docs/data/retailers.json]
+  # To scrape automatically, remove the # from the next two lines (this example: weekdays 06:17 in South Africa).
+  # schedule:
+  #   - cron: "17 4 * * 1-5"
+
+permissions:
+  contents: write
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install browser
+        if: github.event_name != 'push'
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Scrape
+        if: github.event_name != 'push'
+        env:
+          LINKS: ${{ inputs.links }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = "quick" ]; then QUICK=--quick; fi
+          python -m scraper scrape --links "$LINKS" $QUICK
+      - name: Save the table
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git pull --rebase --autostash
+            python -m scraper reapply
+            git add docs/data
+            git diff --cached --quiet || git commit -m "Update laptop table"
+            git push && exit 0
+          done
+          exit 1
